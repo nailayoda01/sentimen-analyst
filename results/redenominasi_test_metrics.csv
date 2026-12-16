@@ -1,0 +1,2 @@
+model,dataset,evaluation_reference,best_epoch,total_testing,matching_predictions,different_predictions,test_loss,test_accuracy,macro_precision,macro_recall,macro_f1
+IndoBERT,Redenominasi,pseudo_label_roberta,3,639,592,47,0.3370789849375708,0.9264475743348983,0.9158454106280194,0.9220619320534333,0.9188088833619443

@@ -1,0 +1,371 @@
+
+:root {
+    --ink: #1C1B1B;
+    --cream: #FFFBF4;
+    --coral: #FF7E67;
+    --pink: #FFE8E4;
+    --mint: #D1F0ED;
+    --yellow: #FFF8E1;
+    --white: #FFFFFF;
+}
+
+/* Background utama */
+.stApp {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+[data-testid="stHeader"] {
+    background: var(--cream);
+}
+
+.block-container {
+    max-width: 1280px;
+    padding: 2rem 2rem 4rem;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    color: var(--ink) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem) !important;
+    line-height: 1.12 !important;
+}
+
+p {
+    color: var(--ink);
+    line-height: 1.65;
+}
+
+/* Navbar */
+.st-key-navbar {
+    border-bottom: 4px solid var(--ink);
+    padding: 10px 0 18px;
+    margin-bottom: 24px;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1.5px;
+}
+
+/* Hero section */
+.st-key-hero {
+    background: var(--pink);
+    border: 3px solid var(--ink);
+    border-radius: 32px 26px 32px 24px;
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 32px;
+    margin: 8px 8px 24px 0;
+}
+
+/* Card dan panel */
+[class*="st-key-panel_"],
+[class*="st-key-card_"] {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    margin: 5px 6px 12px 0;
+}
+
+.st-key-panel_input {
+    background: var(--yellow);
+}
+
+.st-key-panel_result {
+    background: var(--pink);
+}
+
+.st-key-card_adakami {
+    background: var(--mint);
+}
+
+.st-key-card_redenominasi {
+    background: var(--pink);
+}
+
+/* Tombol */
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    background: var(--coral) !important;
+    color: var(--ink) !important;
+    border: 2.5px solid var(--ink) !important;
+    border-radius: 999px !important;
+    padding: 12px 24px !important;
+    font-weight: 700 !important;
+    min-height: 48px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+.stButton > button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Text input dan textarea */
+.stTextInput input,
+.stTextArea textarea {
+    background: var(--white) !important;
+    color: var(--ink) !important;
+    border-radius: 8px !important;
+}
+
+.stTextArea textarea {
+    border: 2px solid var(--ink) !important;
+    min-height: 160px;
+    padding: 14px !important;
+}
+
+/* Selectbox */
+[data-baseweb="select"] {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 12px !important;
+}
+
+/* Tabs */
+[data-baseweb="tab-list"] {
+    gap: 20px;
+    border-bottom: 3px solid var(--ink);
+}
+
+[data-baseweb="tab"] {
+    font-weight: 700;
+}
+
+/* Metric */
+[data-testid="stMetric"] {
+    background: var(--white);
+    border: 2.5px solid var(--ink);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Upload CSV */
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--white);
+    border: 2.5px dashed var(--ink);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* Divider */
+hr {
+    border: 0 !important;
+    border-top: 3px dashed var(--ink) !important;
+    margin: 24px 0 !important;
+}
+
+/* Label hasil */
+.result-positive,
+.result-negative {
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 20px;
+    display: inline-block;
+    font-weight: 800;
+}
+
+.result-positive {
+    background: var(--mint);
+}
+
+.result-negative {
+    background: var(--coral);
+}
+
+/* Footer */
+.site-footer {
+    border-top: 4px solid var(--ink);
+    padding: 20px 0;
+    margin-top: 60px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .st-key-hero {
+        padding: 22px;
+        border-radius: 24px;
+        box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    [class*="st-key-panel_"],
+    [class*="st-key-card_"] {
+        padding: 18px;
+    }
+}
+
+
+/* ========================================
+   COMPACT LAYOUT — Desktop 100%
+======================================== */
+
+.block-container {
+    max-width: 1120px !important;
+    padding: 1.35rem 1.75rem 2.5rem !important;
+}
+
+/* Typography */
+h1 {
+    font-size: clamp(1.9rem, 3vw, 2.7rem) !important;
+    line-height: 1.2 !important;
+}
+
+h2 {
+    font-size: 1.75rem !important;
+}
+
+h3 {
+    font-size: 1.3rem !important;
+}
+
+p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+/* Navbar */
+.brand {
+    font-size: 22px;
+}
+
+.st-key-navbar {
+    padding: 8px 0 12px;
+    margin-bottom: 12px;
+}
+
+/* Hero */
+.st-key-hero {
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    border-radius: 28px 24px 28px 24px;
+    box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* Cards */
+[class*="st-key-panel_"],
+[class*="st-key-card_"] {
+    padding: 18px;
+    border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--ink);
+    margin-bottom: 8px;
+}
+
+/* Statistic cards */
+[data-testid="stMetric"] {
+    padding: 13px 16px;
+    border-radius: 16px;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 1.8rem !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.85rem !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+    min-height: 40px;
+    padding: 9px 18px !important;
+    font-size: 0.9rem !important;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 32px;
+    padding: 14px 0;
+    font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 1.25rem 2rem !important;
+    }
+
+    h1 {
+        font-size: 1.9rem !important;
+    }
+
+    .st-key-hero {
+        padding: 18px;
+    }
+
+    [class*="st-key-panel_"],
+    [class*="st-key-card_"] {
+        padding: 15px;
+    }
+}
+/* FINAL UI POLISH */
+
+.block-container {
+    padding-top: 3.5rem !important;
+}
+
+/* Navbar tanpa lingkaran radio */
+.st-key-navbar [role="radiogroup"] {
+    gap: 16px !important;
+    flex-wrap: wrap;
+}
+
+.st-key-navbar [role="radiogroup"] > label {
+    padding: 8px 2px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.st-key-navbar [role="radiogroup"] > label > div:first-child {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.st-key-navbar label:has(input:checked) {
+    border-bottom-color: var(--coral);
+}
+
+.st-key-navbar label:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Hero heading */
+.st-key-hero h1 {
+    font-size: clamp(2rem, 3vw, 2.6rem) !important;
+    text-wrap: balance;
+}
+
+/* Jarak antar elemen */
+.st-key-hero [data-testid="stVerticalBlock"] {
+    gap: 0.65rem;
+}

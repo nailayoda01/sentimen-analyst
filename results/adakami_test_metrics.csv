@@ -1,0 +1,2 @@
+model,dataset,best_epoch,total_testing,correct_predictions,incorrect_predictions,test_loss,test_accuracy,macro_precision,macro_recall,macro_f1
+IndoBERT,AdaKami,3,1467,1397,70,0.22065820829624128,0.9522835719154737,0.9534836065573771,0.9462945426487093,0.9495917862444334
