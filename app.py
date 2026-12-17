@@ -892,10 +892,8 @@ elif page == "Metodologi":
 
 st.markdown(
     """
-    <footer class="site-footer">
-        <strong>SentimenDoodle.</strong>
-        &nbsp; | &nbsp; Proyek Informatika Sosial
-        &nbsp; | &nbsp; IndoBERT
+    <footer class="site-footer" style="text-align: center;">
+        Made with luv by Kelompok 3 ❤️
     </footer>
     """,
     unsafe_allow_html=True
