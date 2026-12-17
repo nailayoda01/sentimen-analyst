@@ -17,7 +17,7 @@ from inference import predict_sentiment, predict_sentiments
 # =====================================================
 
 st.set_page_config(
-    page_title="SentimenDoodle",
+    page_title="Sentiment Analyst",
     page_icon="💬",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -93,7 +93,7 @@ def navigate(page):
     st.session_state["navigation"] = page
 
 
-if "navigation" not in st.session_state:
+if st.session_state.get("navigation") not in PAGES:
     st.session_state["navigation"] = "Beranda"
 
 
@@ -103,17 +103,19 @@ if "navigation" not in st.session_state:
 
 with st.container(key="navbar"):
 
-    logo_col, nav_col = st.columns([1, 3])
+    logo_col, nav_col = st.columns(
+        [1, 3],
+        gap="small",
+        vertical_alignment="center"
+    )
 
     with logo_col:
-
         st.markdown(
-            '<div class="brand">SentimenDoodle.</div>',
+            '<div class="brand">Sentiment Analyst.</div>',
             unsafe_allow_html=True
         )
 
     with nav_col:
-
         page = st.radio(
             "Navigasi",
             PAGES,
@@ -168,7 +170,7 @@ def home_page():
 
             st.metric("Test Accuracy", "95.23%")
 
-            st.caption("14.807 data setelah preprocessing.")
+            
 
     with col2:
 
@@ -180,13 +182,9 @@ def home_page():
 
             st.metric("Test Agreement", "92.64%")
 
-            st.caption("6.453 data dengan pseudo-label terpilih.")
+            
 
-    st.caption(
-        "Evaluasi AdaKami menggunakan label berbasis rating. "
-        "Evaluasi Redenominasi mengukur kesesuaian dengan "
-        "pseudo-label RoBERTa."
-    )
+   
 
 
 # =====================================================

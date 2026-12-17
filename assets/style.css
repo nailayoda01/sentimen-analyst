@@ -330,34 +330,60 @@ p {
     padding-top: 3.5rem !important;
 }
 
-/* Navbar tanpa lingkaran radio */
+/* ========================================
+   NAVBAR — RADIO BUTTON
+======================================== */
+
+.st-key-navbar .brand {
+    font-size: 22px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
 .st-key-navbar [role="radiogroup"] {
-    gap: 16px !important;
-    flex-wrap: wrap;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    gap: 8px 14px !important;
 }
 
 .st-key-navbar [role="radiogroup"] > label {
-    padding: 8px 2px;
-    border-bottom: 3px solid transparent;
+    padding: 3px 0;
+    margin: 0 !important;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-.st-key-navbar [role="radiogroup"] > label > div:first-child {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+.st-key-navbar [role="radiogroup"] p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
 }
 
-.st-key-navbar label:has(input:checked) {
-    border-bottom-color: var(--coral);
+@media (max-width: 768px) {
+    .st-key-navbar .brand {
+        font-size: 20px;
+        margin-bottom: 5px;
+        white-space: normal;
+    }
+
+    .st-key-navbar {
+        padding: 6px 0 10px;
+        margin-bottom: 12px;
+    }
+
+    .st-key-navbar [role="radiogroup"] {
+        column-gap: 12px !important;
+        row-gap: 6px !important;
+    }
+
+    .st-key-navbar [role="radiogroup"] p {
+        font-size: 12px !important;
+    }
 }
 
-.st-key-navbar label:focus-within {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-}
 
 /* Hero heading */
 .st-key-hero h1 {
