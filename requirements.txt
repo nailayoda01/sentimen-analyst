@@ -7,3 +7,4 @@ pandas>=2.2.3,<3.0
 numpy>=1.26.4,<3.0
 safetensors>=0.4.3,<1.0
 huggingface-hub>=0.34,<1.0
+wordcloud>=1.9.4,<2.0

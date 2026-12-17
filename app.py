@@ -377,6 +377,132 @@ def safe_csv_cell(value):
     return value
 
 
+def show_batch_dashboard(result_df):
+
+    import re
+    from collections import Counter
+    from wordcloud import WordCloud
+
+    counts = result_df["prediction"].value_counts()
+
+    positive = int(counts.get("positive", 0))
+    negative = int(counts.get("negative", 0))
+    total = positive + negative
+
+    if total == 0:
+        return
+
+    st.divider()
+    st.subheader("Dashboard Visualisasi Sentimen")
+
+    chart_df = pd.DataFrame({
+        "Sentimen": ["Positif", "Negatif"],
+        "Jumlah": [positive, negative]
+    })
+
+    st.bar_chart(
+        chart_df,
+        x="Sentimen",
+        y="Jumlah",
+        color="Sentimen",
+        height=260
+    )
+
+    st.caption(
+        f"Positif: {positive / total:.2%} | "
+        f"Negatif: {negative / total:.2%}"
+    )
+
+    st.divider()
+    st.subheader("WordCloud Sentimen")
+
+    stopwords = {
+        "yang", "dan", "dari", "dengan", "untuk",
+        "pada", "ini", "itu", "saya", "aku",
+        "dalam", "karena", "kalau", "jika",
+        "juga", "atau", "akan", "bisa",
+        "sudah", "sebagai", "jadi", "agar",
+        "email", "nomor", "nya"
+    }
+
+    def render_wordcloud(label, background, color):
+
+        selected = result_df.loc[
+            result_df["prediction"] == label,
+            "normalized_text"
+        ]
+
+        words = []
+
+        for text in selected.dropna():
+
+            tokens = re.findall(
+                r"[a-zA-Z]{3,}",
+                str(text).lower()
+            )
+
+            words.extend(
+                word for word in tokens
+                if word not in stopwords
+            )
+
+        frequencies = Counter(words)
+
+        if not frequencies:
+
+            st.info("Tidak ada kata untuk divisualisasikan.")
+            return
+
+        cloud = WordCloud(
+            width=800,
+            height=450,
+            background_color=background,
+            max_words=60,
+            random_state=42,
+            collocations=False,
+            color_func=lambda *args, **kwargs: color
+        ).generate_from_frequencies(frequencies)
+
+        st.image(
+            cloud.to_image(),
+            width="stretch"
+        )
+
+        top_words = pd.DataFrame(
+            frequencies.most_common(5),
+            columns=["Kata", "Frekuensi"]
+        )
+
+        st.dataframe(
+            top_words,
+            hide_index=True,
+            width="stretch"
+        )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        st.markdown("#### WordCloud Positif")
+
+        render_wordcloud(
+            "positive",
+            "#D1F0ED",
+            "#216E65"
+        )
+
+    with col2:
+
+        st.markdown("#### WordCloud Negatif")
+
+        render_wordcloud(
+            "negative",
+            "#FFE8E4",
+            "#A83F35"
+        )
+
+
+
 def batch_page():
 
     st.title("Analisis Batch")
@@ -525,7 +651,7 @@ def batch_page():
                 a.metric("Total teks", len(result_df))
                 b.metric("Positif", int(counts.get("positive", 0)))
                 c.metric("Negatif", int(counts.get("negative", 0)))
-
+                show_batch_dashboard(result_df)
             else:
 
                 st.info(
