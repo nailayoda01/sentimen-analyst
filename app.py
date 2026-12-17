@@ -860,11 +860,6 @@ def methodology_page():
 
     with st.container(key="panel_limitations"):
 
-        st.subheader("Keterbatasan penelitian")
-
-        
-
-
 # =====================================================
 # 8. ROUTING
 # =====================================================
