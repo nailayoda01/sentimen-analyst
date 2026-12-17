@@ -862,24 +862,7 @@ def methodology_page():
 
         st.subheader("Keterbatasan penelitian")
 
-        st.markdown("""
-- Model hanya memiliki kelas positif dan negatif.
-- Label AdaKami merupakan pendekatan berbasis rating.
-- Label Redenominasi berasal dari pseudo-label RoBERTa.
-- Teks netral atau ambigu tetap dapat diprediksi sebagai salah satu kelas.
-- Confidence tinggi tidak selalu berarti prediksi benar.
-- Sentimen positif atau negatif tidak otomatis menunjukkan dukungan atau penolakan kebijakan.
-- Input token yang melebihi 128 akan dipotong.
-""")
-
-        st.subheader("Privasi")
-
-        st.write(
-            "Aplikasi tidak secara sengaja menyimpan input "
-            "pengunjung ke database. Data diproses dalam sesi "
-            "aplikasi, termasuk ketika menggunakan fitur batch. "
-            "Hindari memasukkan informasi sensitif."
-        )
+        
 
 
 # =====================================================
