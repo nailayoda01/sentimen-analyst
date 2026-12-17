@@ -859,6 +859,12 @@ def methodology_page():
         }))
 
     with st.container(key="panel_limitations"):
+        st.subheader("Privasi")
+
+        st.write(
+            "Hindari memasukkan informasi pribadi "
+            "atau data sensitif."
+        )
 
 # =====================================================
 # 8. ROUTING
